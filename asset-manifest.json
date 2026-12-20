@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/kiks-test-react-app/static/css/main.4b0bf210.css",
-    "main.js": "/kiks-test-react-app/static/js/main.b99837bf.js",
+    "main.css": "/kiks-test-react-app/static/css/main.8550a6f5.css",
+    "main.js": "/kiks-test-react-app/static/js/main.aea4af4b.js",
     "index.html": "/kiks-test-react-app/index.html",
-    "main.4b0bf210.css.map": "/kiks-test-react-app/static/css/main.4b0bf210.css.map",
-    "main.b99837bf.js.map": "/kiks-test-react-app/static/js/main.b99837bf.js.map"
+    "main.8550a6f5.css.map": "/kiks-test-react-app/static/css/main.8550a6f5.css.map",
+    "main.aea4af4b.js.map": "/kiks-test-react-app/static/js/main.aea4af4b.js.map"
   },
   "entrypoints": [
-    "static/css/main.4b0bf210.css",
-    "static/js/main.b99837bf.js"
+    "static/css/main.8550a6f5.css",
+    "static/js/main.aea4af4b.js"
   ]
 }
