@@ -6,6 +6,7 @@ function App() {
   const {tg} = useTelegram();
   tg.expand();
 
+  const MAINTENANCE_MODE = true; 
   const userChatId = new URLSearchParams(window.location.search).get('user_id');
   const ADMIN_USER_IDS = ['93753787', '8299945465', '5509099068', '8981754042' ,'899884120']; // Массив ID админов
   
@@ -289,7 +290,7 @@ function App() {
     setSelectedTable(tableNumber);
 
     // Показываем информационный блок для 6-го стола на Каменноостровском
-    if (selectedClub === 'Каменноостровский 26-28' && (tableNumber === 8 || tableNumber === 7)) {
+    if (selectedClub === 'Каменноостровский 26-28' && (tableNumber === 9 || tableNumber === 8)) {
       setShowRussianBilliardInfo(true);
     } else {
       setShowRussianBilliardInfo(false);
@@ -307,10 +308,10 @@ function App() {
     }, 3000);
     let tableName = `стол №${tableNumber}`
     // Показываем информационный блок для 6-го стола на Каменноостровском
-    if (selectedClub === 'Каменноостровский 26-28' && (tableNumber === 8 || tableNumber === 7)) {
-      if (tableNumber ===7) {
+    if (selectedClub === 'Каменноостровский 26-28' && (tableNumber === 9 || tableNumber === 8)) {
+      if (tableNumber ===8) {
         tableName = 'зал DARK ROOM'
-      } else if (tableNumber === 8) {
+      } else if (tableNumber === 9) {
         tableName = 'зал WOOD ROOM'
       }
       setShowRussianBilliardInfo(true);
@@ -383,7 +384,7 @@ function App() {
 
     let selectedClubObj = pricesArray.filter( item=> item.clubId == selectedClubId )[0]
 
-    if (selectedClubId == 'kiks2' && (selectedTable == 7 || selectedTable == 8)) {
+    if (selectedClubId == 'kiks2' && (selectedTable == 8 || selectedTable == 9)) {
       if (parseTime(selectedTimeSlot) >= 18 || isWeekend(selectedDate)) {
         setSummaryPrice(selectedClubObj.vipNightPrice * hours);
         return
@@ -537,7 +538,7 @@ function App() {
   
     let parsedSelectedTime = parseTime(time)
     // Доступность для вип столов
-    if ((table == 7 || table == 8) && selectedClub === 'Каменноостровский 26-28'  ) {
+    if ((table == 8 || table == 9) && selectedClub === 'Каменноостровский 26-28'  ) {
       let filteredBookings = existingBookings.filter(elem => {
         return elem.date == date && elem.table == table && elem.club_id == 'kiks2' && parseTime(elem.time) > parseTime(time)  
       }).map(elem => {
@@ -807,8 +808,19 @@ function App() {
   };
 
   return (
-    <div className="App">
-      {/* Попап выбора клуба */}
+     <div className="App">
+      {MAINTENANCE_MODE ? (
+        <div className="maintenance-overlay">
+          <div className="maintenance-content">
+            <div className="maintenance-icon">🛠️</div>
+            <h1>Технические работы</h1>
+            <p>Бронирование через бота временно недоступно.</p>
+            <p>Мы уже чиним, заходи чуть позже</p>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Попап выбора клуба */}
       {isClubPopupOpen && (
         <div className="popup-overlay">
           <div className="club-popup-content">
@@ -943,6 +955,10 @@ function App() {
                       <div className="zone zone-hall3">
                         <div className="zone-title">3 зал</div>
                         <div className="zone-content vertical-list">
+                          <div className="table-item booking-table" onClick={() => handleTableSelectFromScheme(7)}>
+                            <div className="table-number">Стол 7</div>
+                            <div className="table-type">(пул)</div>
+                          </div>
                           <div className="table-item booking-table" onClick={() => handleTableSelectFromScheme(6)}>
                             <div className="table-number">Стол 6</div>
                             <div className="table-type">(пул)</div>
@@ -957,7 +973,7 @@ function App() {
                       {/* DARK ROOM */}
                       <div className="zone zone-dark-room">
                         <div className="zone-content center-content">
-                          <div className="table-item booking-table-black-cover" onClick={() => handleTableSelectFromScheme(7)}>
+                          <div className="table-item booking-table-black-cover" onClick={() => handleTableSelectFromScheme(8)}>
                             <div className="table-number">DARK ROOM</div>
                             <div className="table-type">(пул)</div>
                           </div>
@@ -972,7 +988,7 @@ function App() {
                       {/* WOOD ROOM */}
                       <div className="zone zone-wood-room">
                         <div className="zone-content center-content">
-                          <div className="table-item booking-table-blue-cover" onClick={() => handleTableSelectFromScheme(8)}>
+                          <div className="table-item booking-table-blue-cover" onClick={() => handleTableSelectFromScheme(9)}>
                             <div className="table-number">WOOD ROOM</div>
                             <div className="table-type">(пул)</div>
                           </div>
@@ -1127,153 +1143,6 @@ function App() {
             </div>
           </div>
         )}
-        
-
-        {/* Блок со схемой зала
-        <div className="hall-scheme">
-          <h3>Схема зала</h3>
-          
-          {selectedClub === 'Марата 56-58' && (
-            <div className="scheme-content">
-              <div className="tables-grid">
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 1</div>
-                  <div className="table-type">8 футов</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 2</div>
-                  <div className="table-type">8 футов</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 3</div>
-                  <div className="table-type">Пул</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 4</div>
-                  <div className="table-type">Пул</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 5</div>
-                  <div className="table-type">Пул</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 6</div>
-                  <div className="table-type">Пул</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 7</div>
-                  <div className="table-type">Пул</div>
-                </div>
-              </div>
-            </div>
-          )}
-          
-          {selectedClub === 'Каменноостровский 26-28' && (
-            <div className="scheme-content">
-              <div className="tables-grid">
-                <div className="table-item booking-table" >
-                  <div className="table-number">Стол 1</div>
-                  <div className="table-type">Живая очередь (пул)</div>
-                </div>
-
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 2</div>
-                  <div className="table-type">Живая очередь (пул)</div>
-                </div>
-
-                <div className="table-item booking-table" onClick={() => handleTableSelect(3)}>
-                  <div className="table-number">Стол 3</div>
-                  <div className="table-type">Пул</div>
-                </div>
-
-                <div className="table-item booking-table" onClick={() => handleTableSelect(4)}>
-                  <div className="table-number">Стол 4</div>
-                  <div className="table-type">Пул</div>
-                </div>
-
-                <div className="table-item booking-table" onClick={() => handleTableSelect(5)}>
-                  <div className="table-number">Стол 5</div>
-                  <div className="table-type">Пул</div>
-                </div>
-
-                <div className="table-item booking-table" onClick={() => handleTableSelect(6)}>
-                  <div className="table-number">Стол 6</div>
-                  <div className="table-type">Пул</div>
-                </div>
-
-                <div className="table-item booking-table-black-cover" onClick={() => handleTableSelect(7)}>
-                  <div className="table-number">DARK ROOM</div>
-                  <div className="table-type">Пул</div>
-                </div>
-                
-                <div className="table-item booking-table-blue-cover" onClick={() => handleTableSelect(8)}>
-                  <div className="table-number">WOOD ROOM</div>
-                  <div className="table-type">Пул</div>
-                </div>
-
-                
-              </div>
-            </div>
-          )}
-
-          {selectedClub === 'Севкабель' && (
-            <div className="scheme-content">
-              <div className="tables-grid">
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 1</div>
-                  <div className="table-type">Живая очередь (пул)</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 2</div>
-                  <div className="table-type">Живая очередь (пул)</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 3</div>
-                  <div className="table-type">Пул</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 4</div>
-                  <div className="table-type">Пул</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 5</div>
-                  <div className="table-type">Пул</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 6</div>
-                  <div className="table-type">Пул</div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {selectedClub === 'НеКикс' && (
-            <div className="scheme-content">
-              <div className="tables-grid">
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 1</div>
-                  <div className="table-type">Живая очередь (пул)</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 2</div>
-                  <div className="table-type">Живая очередь (пул)</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 3</div>
-                  <div className="table-type">Пул</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 4</div>
-                  <div className="table-type">Пул</div>
-                </div>
-                <div className="table-item booking-table">
-                  <div className="table-number">Стол 5</div>
-                  <div className="table-type">Пул</div>
-                </div>
-              </div>
-            </div>
-          )}
-        </div> */}
 
         {/* Блок с информацией и ссылкой на гугл-таблицу */}
         <div className="info-block">
@@ -1355,7 +1224,7 @@ function App() {
             if (selectedClub === 'Марата 56-58') {
               tablesRange = [3, 4, 5, 6, 7]; // Столы с 1 по 7
             } else if (selectedClub === 'Каменноостровский 26-28') {
-              tablesRange = [3, 4, 5, 6, 7, 8]; 
+              tablesRange = [3, 4, 5, 6, 7, 8, 9]; 
             } else if (selectedClub === 'Севкабель') {
               tablesRange = [2, 3, 4, 5, 6 ]; 
             } else if (selectedClub === 'НеКикс') {
@@ -1369,9 +1238,9 @@ function App() {
               
               let tableName
               if (selectedClub == 'Каменноостровский 26-28') {
-                if (tableNumber == 7) {
+                if (tableNumber == 8) {
                   tableName = 'DARK ROOM'
-                } else if (tableNumber == 8) {
+                } else if (tableNumber == 9) {
                   tableName = 'WOOD ROOM'
                 } else  {
                   tableName = `Стол ${tableNumber}`
@@ -1409,10 +1278,10 @@ function App() {
         {showRussianBilliardInfo && (
           <div className="russian-billiard-info">
             <div className="info-content">
-              {selectedTable == 8 && (
+              {selectedTable == 9 && (
                 <p>Этот стол с <b>синим цветом</b> сукна.</p>
               )}
-              {(selectedTable == 5 || selectedTable == 7) && (
+              {(selectedTable == 5 || selectedTable == 8) && (
                 <p>Этот стол с <b>чёрным цветом</b> сукна.</p>
               )}
             </div>
@@ -1522,9 +1391,9 @@ function App() {
               if (selectedClub === 'Каменноостровский 26-28') {
                 /*if (selectedTable == 6) {
                   tableName = 'Русский бильярд'
-                } else */if (selectedTable == 7) {
+                } else */if (selectedTable == 8) {
                   tableName = 'DARK ROOM'
-                } else if (selectedTable == 8) {
+                } else if (selectedTable == 9) {
                   tableName = 'WOOD ROOM'
                 }
               }
@@ -1613,6 +1482,8 @@ function App() {
             </div>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );
