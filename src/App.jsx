@@ -6,7 +6,7 @@ function App() {
   const {tg} = useTelegram();
   tg.expand();
 
-  const MAINTENANCE_MODE = true; 
+  const MAINTENANCE_MODE = false; 
   const userChatId = new URLSearchParams(window.location.search).get('user_id');
   const ADMIN_USER_IDS = ['93753787', '8299945465', '5509099068', '8981754042' ,'899884120']; // Массив ID админов
   
